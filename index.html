@@ -1,420 +1,1031 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Curratio — Therapieplatz finden in Berlin</title>
-<meta name="description" content="Curratio hilft dir, den richtigen Psychotherapeuten in Berlin zu finden. Schnell, kostenlos, menschlich.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-:root{
-  --sand:#F7F2EA;--sand2:#EDE5D4;--sand3:#E2D8C4;
-  --clay:#B8865A;--clay-d:#8C6240;--clay-l:#F2E4D8;
-  --sage:#6B9B8A;--sage-d:#3D7060;--sage-l:#D8EFEA;
-  --ink:#1A1714;--ink2:#46413C;--ink3:#8C8278;--ink4:#BFB9B2;
-  --white:#FDFAF5;
-}
-body{background:var(--white);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.65;overflow-x:hidden}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curratio — Therapieplatz finden in Berlin</title>
+  <meta
+    name="description"
+    content="Curratio hilft dir, passende Psychotherapeutinnen und Psychotherapeuten in Berlin schneller zu finden — klar, menschlich und kostenlos für Patient:innen."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f7f2eb;
+      --surface: #fbf7f1;
+      --surface-2: #f2e9de;
+      --line: rgba(71, 56, 44, 0.12);
+      --line-strong: rgba(71, 56, 44, 0.2);
+      --text: #191512;
+      --text-soft: #5f554d;
+      --text-muted: #85796f;
+      --accent: #8b6a52;
+      --accent-soft: #ebe0d4;
+      --sage: #738577;
+      --sage-soft: #e4ebe3;
+      --success: #edf3ec;
+      --radius-sm: 14px;
+      --radius-md: 22px;
+      --radius-lg: 32px;
+      --shadow-soft: 0 10px 30px rgba(25, 21, 18, 0.04);
+      --container: 1120px;
+    }
 
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:99;padding:16px 48px;display:flex;align-items:center;justify-content:space-between;transition:background .3s,box-shadow .3s}
-nav.scrolled{background:rgba(253,250,245,.96);backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(180,150,110,.14)}
-.logo{font-family:'Lora',serif;font-size:20px;color:var(--ink);text-decoration:none}
-.logo em{font-style:italic;color:var(--clay)}
-.nav-r{display:flex;gap:10px;align-items:center}
-a.pill{display:inline-block;text-decoration:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:8px 20px;border-radius:50px;transition:all .2s;border:1.5px solid transparent;cursor:pointer}
-.pill-ghost{color:var(--ink2);border-color:var(--sand2)}
-.pill-ghost:hover{border-color:var(--clay);color:var(--clay)}
-.pill-fill{background:var(--clay);color:#fff;border-color:var(--clay)}
-.pill-fill:hover{background:var(--clay-d)}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* ── HERO ── */
-.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 24px 80px;position:relative;overflow:hidden}
-.hero-bg{position:absolute;inset:0;pointer-events:none}
-.hero-circle{position:absolute;border-radius:50%;opacity:.07}
-.hc1{width:600px;height:600px;background:var(--clay);top:-100px;right:-150px}
-.hc2{width:400px;height:400px;background:var(--sage);bottom:-80px;left:-100px}
-.hero-inner{position:relative;max-width:740px}
-.badge{display:inline-flex;align-items:center;gap:8px;background:var(--sand);border:1px solid var(--sand2);border-radius:50px;padding:5px 16px 5px 10px;font-size:12px;font-weight:500;color:var(--clay-d);margin-bottom:28px;opacity:0;animation:rise .8s .1s forwards}
-.badge-dot{width:22px;height:22px;border-radius:50%;background:var(--clay-l);display:grid;place-items:center}
-.badge-dot::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--clay);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
-h1{font-family:'Lora',serif;font-size:clamp(36px,5.5vw,66px);font-weight:400;line-height:1.1;letter-spacing:-.5px;color:var(--ink);opacity:0;animation:rise .8s .2s forwards}
-h1 em{font-style:italic;color:var(--clay)}
-.hero-p{font-size:clamp(16px,1.8vw,19px);color:var(--ink2);font-weight:300;line-height:1.8;max-width:500px;margin:22px auto 0;opacity:0;animation:rise .8s .3s forwards}
-.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:40px;opacity:0;animation:rise .8s .4s forwards}
-.btn{display:inline-block;text-decoration:none;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;padding:14px 30px;border-radius:50px;border:none;cursor:pointer;transition:all .2s}
-.btn-clay{background:var(--clay);color:#fff}
-.btn-clay:hover{background:var(--clay-d);transform:translateY(-2px)}
-.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--sand3)}
-.btn-ghost:hover{border-color:var(--clay);background:var(--sand)}
-.scroll-cue{margin-top:64px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--ink4);opacity:0;animation:rise .8s .7s forwards}
-.cue-bar{width:1px;height:40px;background:linear-gradient(var(--sand3),transparent);animation:cue 1.8s ease infinite}
-@keyframes cue{0%,100%{opacity:.5;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.25)}}
-@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
 
-/* ── TICKER ── */
-.ticker{background:var(--ink);padding:14px 0;overflow:hidden;white-space:nowrap}
-.ticker-inner{display:inline-flex;gap:48px;animation:ticker 28s linear infinite}
-.ticker-item{font-size:13px;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:12px}
-.ticker-item strong{color:rgba(255,255,255,.85);font-weight:500}
-.ticker-sep{width:4px;height:4px;border-radius:50%;background:var(--clay);opacity:.7;flex-shrink:0}
-@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--surface);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-/* ── SECTIONS ── */
-.w{max-width:1080px;margin:0 auto;padding:0 32px}
-section{padding:96px 0}
-.reveal{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
-.js-ready .reveal{opacity:0;transform:translateY(24px)}
-.js-ready .reveal.in{opacity:1;transform:none}
+    img {
+      max-width: 100%;
+      display: block;
+    }
 
-.section-label{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-bottom:14px}
-.section-h{font-family:'Lora',serif;font-size:clamp(26px,3.5vw,44px);font-weight:400;line-height:1.2;letter-spacing:-.3px;color:var(--ink);margin-bottom:16px}
-.section-h em{font-style:italic;color:var(--clay)}
-.section-p{font-size:17px;color:var(--ink2);font-weight:300;line-height:1.8;max-width:500px}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-/* ── PROBLEM ── */
-.problem-wrap{background:var(--sand);border-top:1px solid var(--sand2);border-bottom:1px solid var(--sand2)}
-.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.quote{border-left:3px solid var(--clay);padding:28px 32px;background:var(--white);border-radius:0 16px 16px 0;margin-top:32px}
-.quote-text{font-family:'Lora',serif;font-size:18px;font-style:italic;color:var(--ink2);line-height:1.7;margin-bottom:12px}
-.quote-by{font-size:13px;color:var(--ink3)}
-.stats-col{display:flex;flex-direction:column;gap:16px}
-.stat-row{display:flex;align-items:flex-start;gap:20px;padding:20px 24px;background:var(--white);border-radius:14px;border:1px solid var(--sand2);transition:border-color .2s}
-.stat-row:hover{border-color:var(--clay)}
-.stat-big{font-family:'Lora',serif;font-size:36px;font-weight:400;color:var(--clay);line-height:1;flex-shrink:0;min-width:72px}
-.stat-label strong{display:block;font-size:14px;font-weight:500;color:var(--ink);margin-bottom:3px}
-.stat-label span{font-size:13px;color:var(--ink3);line-height:1.5}
+    button,
+    input {
+      font: inherit;
+    }
 
-/* ── HOW IT WORKS ── */
-.how-wrap{background:var(--ink)}
-.how-wrap .section-label{color:var(--clay)}
-.how-wrap .section-h{color:var(--white)}
-.how-wrap .section-h em{color:var(--clay)}
-.how-wrap .section-p{color:rgba(255,255,255,.45)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:56px}
-.step{padding:36px 32px;background:rgba(255,255,255,.035);position:relative;transition:background .2s}
-.step:hover{background:rgba(255,255,255,.055)}
-.step::after{content:'';position:absolute;top:36px;right:0;height:40px;width:2px;background:rgba(255,255,255,.06)}
-.step:last-child::after{display:none}
-.step-num{font-family:'Lora',serif;font-size:44px;font-weight:400;color:rgba(255,255,255,.1);line-height:1;margin-bottom:20px}
-.step-title{font-size:17px;font-weight:500;color:var(--white);margin-bottom:10px}
-.step-desc{font-size:14px;color:rgba(255,255,255,.45);line-height:1.75}
-.step-icon{width:40px;height:40px;border-radius:10px;background:rgba(184,134,90,.15);display:grid;place-items:center;margin-bottom:20px}
-.step-icon svg{width:20px;height:20px;stroke:var(--clay);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .container {
+      width: min(var(--container), calc(100% - 40px));
+      margin: 0 auto;
+    }
 
-/* ── FOR WHOM ── */
-.for-whom-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
-.fw-card{padding:40px 36px;border-radius:20px;border:1px solid var(--sand2);background:var(--white);transition:border-color .25s,transform .25s}
-.fw-card:hover{border-color:var(--clay);transform:translateY(-3px)}
-.fw-card.patient{border-top:3px solid var(--sage)}
-.fw-card.therapist{border-top:3px solid var(--clay)}
-.fw-tag{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:50px;margin-bottom:20px}
-.tag-sage{background:var(--sage-l);color:var(--sage-d)}
-.tag-clay{background:var(--clay-l);color:var(--clay-d)}
-.fw-title{font-family:'Lora',serif;font-size:22px;font-weight:400;line-height:1.3;color:var(--ink);margin-bottom:12px}
-.fw-title em{font-style:italic;color:var(--clay)}
-.fw-desc{font-size:15px;color:var(--ink2);font-weight:300;line-height:1.75;margin-bottom:24px}
-.fw-checks{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
-.fw-checks li{font-size:14px;color:var(--ink2);display:flex;align-items:flex-start;gap:10px;line-height:1.5}
-.fw-checks li::before{content:'';width:18px;height:18px;border-radius:50%;flex-shrink:0;margin-top:1px;background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6l2.5 2.5 4.5-4.5' stroke='white' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/11px}
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text-soft);
+      background: rgba(255, 255, 255, 0.48);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
 
-/* ── SIGNUP ── */
-.signup-wrap{background:var(--sand);border-top:1px solid var(--sand2)}
-.signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.signup-card{background:var(--white);border-radius:24px;padding:44px 40px;border:1px solid var(--sand2);position:relative;overflow:hidden}
-.signup-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
-.signup-card.patient::before{background:var(--sage)}
-.signup-card.therapist::before{background:var(--clay)}
-.signup-title{font-family:'Lora',serif;font-size:24px;font-weight:400;line-height:1.3;color:var(--ink);margin-bottom:10px}
-.signup-title em{font-style:italic;color:var(--clay)}
-.signup-desc{font-size:15px;color:var(--ink2);font-weight:300;line-height:1.7;margin-bottom:28px}
-.form{display:flex;flex-direction:column;gap:10px}
-.form input{width:100%;padding:13px 18px;border:1.5px solid var(--sand2);border-radius:50px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);background:var(--white);outline:none;transition:border-color .2s}
-.form input:focus{border-color:var(--clay)}
-.form input::placeholder{color:var(--ink4)}
-.form-note{font-size:12px;color:var(--ink3);text-align:center;margin-top:4px}
-.success{display:none;padding:18px 20px;background:var(--sage-l);color:var(--sage-d);border-radius:14px;font-size:14px;font-weight:500;text-align:center;line-height:1.6}
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--sage);
+      display: inline-block;
+    }
 
-/* ── FOOTER ── */
-footer{padding:36px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--sand2)}
-.footer-logo{font-family:'Lora',serif;font-size:18px;color:var(--ink)}
-.footer-logo em{font-style:italic;color:var(--clay)}
-.footer-meta{font-size:13px;color:var(--ink3)}
-.footer-links{display:flex;gap:20px}
-.footer-links a{font-size:13px;color:var(--ink3);text-decoration:none;transition:color .2s}
-.footer-links a:hover{color:var(--clay)}
+    .section {
+      padding: 112px 0;
+    }
 
-/* ── MOBILE ── */
-@media(max-width:768px){
-  nav{padding:14px 20px}
-  .pill-ghost{display:none}
-  .problem-grid,.for-whom-grid,.signup-grid,.steps{grid-template-columns:1fr}
-  .w{padding:0 20px}
-  section{padding:64px 0}
-  .step::after{display:none}
-  .signup-card,.fw-card{padding:32px 22px}
-  footer{padding:28px 20px;flex-direction:column;align-items:flex-start}
-}
-</style>
+    .section-tight {
+      padding: 88px 0;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 56px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .section-title,
+    h1,
+    h2,
+    h3 {
+      font-family: "Lora", serif;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.08;
+      max-width: 12ch;
+      margin-bottom: 20px;
+    }
+
+    .section-copy {
+      max-width: 60ch;
+      color: var(--text-soft);
+      font-size: 1.05rem;
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    .accent {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(251, 247, 241, 0.82);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .nav-wrap.scrolled {
+      border-color: var(--line);
+    }
+
+    nav {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: "Lora", serif;
+      font-size: 1.5rem;
+      letter-spacing: -0.04em;
+    }
+
+    .logo em,
+    .footer-logo em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn,
+    .btn-secondary,
+    .btn-quiet {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover,
+    .btn-secondary:hover,
+    .btn-quiet:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--line-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-quiet {
+      min-height: 40px;
+      padding: 0 16px;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .hero {
+      padding: 88px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.82fr);
+      gap: 56px;
+      align-items: end;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+    }
+
+    .hero-kicker {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 5.8rem);
+      line-height: 0.95;
+      max-width: 11ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-text {
+      max-width: 58ch;
+      font-size: 1.14rem;
+      color: var(--text-soft);
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .hero-meta {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-panel-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .search-card {
+      display: grid;
+      gap: 16px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .search-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .search-key {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .search-value {
+      font-size: 1rem;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .search-note {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 0.95rem;
+      color: var(--text-soft);
+    }
+
+    .proof {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .proof-item {
+      padding: 26px 20px;
+      border-right: 1px solid var(--line);
+    }
+
+    .proof-item:last-child {
+      border-right: none;
+    }
+
+    .proof-value {
+      display: block;
+      font-family: "Lora", serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .proof-text {
+      color: var(--text-soft);
+      max-width: 24ch;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .quote-card {
+      margin-top: 32px;
+      padding: 28px 0 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .quote-text {
+      font-family: "Lora", serif;
+      font-size: clamp(1.35rem, 2.6vw, 2rem);
+      line-height: 1.35;
+      max-width: 18ch;
+      margin-bottom: 12px;
+    }
+
+    .quote-byline {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .stat-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .stat-number {
+      font-family: "Lora", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .stat-title {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .stat-copy {
+      color: var(--text-soft);
+      font-size: 0.98rem;
+      max-width: 30ch;
+    }
+
+    .steps-wrap {
+      border-top: 1px solid var(--line);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .step-card {
+      padding-top: 28px;
+    }
+
+    .step-number {
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .step-title {
+      font-size: 1.45rem;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .step-copy {
+      color: var(--text-soft);
+      max-width: 32ch;
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .audience-card {
+      padding: 34px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+    }
+
+    .audience-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .audience-tag.patient {
+      background: var(--sage-soft);
+      color: #4d6251;
+    }
+
+    .audience-tag.therapist {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .audience-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      max-width: 14ch;
+    }
+
+    .audience-copy {
+      color: var(--text-soft);
+      margin-bottom: 24px;
+      max-width: 42ch;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 22px;
+      color: var(--text-soft);
+    }
+
+    .feature-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.68em;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--sage);
+      transform: translateY(-50%);
+    }
+
+    .cta-shell {
+      background: #f3ece2;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cta-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .cta-copy {
+      position: sticky;
+      top: 112px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .form-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .form-title {
+      font-size: 1.7rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .form-copy {
+      color: var(--text-soft);
+      margin-bottom: 24px;
+      max-width: 44ch;
+    }
+
+    .form-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .input {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .input:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .form-note {
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .success {
+      display: none;
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--success);
+      color: #4d6251;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      padding: 32px 0 52px;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .footer-logo {
+      font-family: "Lora", serif;
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .problem-grid,
+      .cta-wrap,
+      .audience-grid,
+      .steps-grid,
+      .proof-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .proof-item {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .proof-item:last-child {
+        border-bottom: none;
+      }
+
+      .cta-copy {
+        position: static;
+      }
+
+      .section,
+      .section-tight {
+        padding: 80px 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      nav {
+        min-height: 72px;
+      }
+
+      .nav-actions .btn-quiet {
+        display: none;
+      }
+
+      .container {
+        width: min(var(--container), calc(100% - 24px));
+      }
+
+      .hero {
+        padding-top: 56px;
+      }
+
+      h1 {
+        font-size: clamp(2.6rem, 14vw, 4rem);
+      }
+
+      .hero-panel,
+      .audience-card,
+      .form-card {
+        padding: 24px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
 </head>
 <body>
-
-<!-- NAV -->
-<nav id="nav">
-  <a href="#" class="logo">curra<em>tio</em></a>
-  <div class="nav-r">
-    <a href="#therapeuten" class="pill pill-ghost">Für Therapeuten</a>
-    <a href="#signup" class="pill pill-fill">Jetzt eintragen</a>
-  </div>
-</nav>
-
-<!-- 1. HERO — Hook -->
-<section class="hero">
-  <div class="hero-bg">
-    <div class="hero-circle hc1"></div>
-    <div class="hero-circle hc2"></div>
-  </div>
-  <div class="hero-inner">
-    <div class="badge">
-      <div class="badge-dot"></div>
-      Bald in Berlin — trag dich jetzt ein
-    </div>
-    <h1>Der richtige Therapeut.<br><em>Endlich leicht zu finden.</em></h1>
-    <p class="hero-p">Curratio zeigt dir, welche Psychotherapeuten in Berlin wirklich verfügbar sind — passend zu deiner Methode, Sprache und deinem Bezirk. Für Patienten immer kostenlos.</p>
-    <div class="hero-btns">
-      <a href="#signup" class="btn btn-clay">Ich suche einen Therapieplatz</a>
-      <a href="#therapeuten" class="btn btn-ghost">Ich bin Therapeut*in →</a>
-    </div>
-    <div class="scroll-cue">
-      <div class="cue-bar"></div>
-      mehr erfahren
+  <div class="nav-wrap" id="navWrap">
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">curra<em>tio</em></a>
+        <div class="nav-actions">
+          <a href="#therapeuten" class="btn-quiet">Für Therapeut:innen</a>
+          <a href="#signup" class="btn">Jetzt eintragen</a>
+        </div>
+      </nav>
     </div>
   </div>
-</section>
 
-<!-- TICKER -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-inner">
-    <span class="ticker-item"><strong>Ø 142 Tage</strong> Wartezeit in Deutschland<span class="ticker-sep"></span></span>
-    <span class="ticker-item">17 Millionen Menschen suchen jährlich Hilfe<span class="ticker-sep"></span></span>
-    <span class="ticker-item"><strong>25 %</strong> wissen nicht, wo sie anfangen sollen<span class="ticker-sep"></span></span>
-    <span class="ticker-item">Die Therapeutensuche ist kaputt<span class="ticker-sep"></span></span>
-    <span class="ticker-item"><strong>Curratio ändert das.</strong><span class="ticker-sep"></span></span>
-    <span class="ticker-item"><strong>Ø 142 Tage</strong> Wartezeit in Deutschland<span class="ticker-sep"></span></span>
-    <span class="ticker-item">17 Millionen Menschen suchen jährlich Hilfe<span class="ticker-sep"></span></span>
-    <span class="ticker-item"><strong>25 %</strong> wissen nicht, wo sie anfangen sollen<span class="ticker-sep"></span></span>
-    <span class="ticker-item">Die Therapeutensuche ist kaputt<span class="ticker-sep"></span></span>
-    <span class="ticker-item"><strong>Curratio ändert das.</strong><span class="ticker-sep"></span></span>
-  </div>
-</div>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal in">
+          <div class="eyebrow hero-kicker">
+            <span class="eyebrow-dot"></span>
+            Bald in Berlin · kostenlos für Patient:innen
+          </div>
+          <h1>Den passenden Therapieplatz finden — <span class="accent">klarer, ruhiger, menschlicher.</span></h1>
+          <p class="hero-text">
+            Curratio zeigt dir Psychotherapeut:innen in Berlin nach Methode, Sprache und Bezirk — mit aktuellerer Verfügbarkeit und einem deutlich leichteren Start.
+          </p>
+          <div class="hero-actions">
+            <a href="#signup" class="btn">Ich suche einen Therapieplatz</a>
+            <a href="#therapeuten" class="btn-secondary">Ich bin Therapeut:in</a>
+          </div>
+          <p class="hero-meta">Kostenlos für Patient:innen. Persönlicher Start für Therapeut:innen.</p>
+        </div>
 
-<!-- 2. PROBLEM — Warum es Curratio braucht -->
-<div class="problem-wrap">
-  <section>
-    <div class="w">
-      <div class="problem-grid">
+        <aside class="hero-panel reveal in" aria-label="Beispiel einer Suche">
+          <div class="hero-panel-label">So fühlt sich Suche an</div>
+          <div class="search-card">
+            <div class="search-row">
+              <span class="search-key">Ort</span>
+              <span class="search-value">Berlin · Mitte</span>
+            </div>
+            <div class="search-row">
+              <span class="search-key">Methode</span>
+              <span class="search-value">Verhaltenstherapie</span>
+            </div>
+            <div class="search-row">
+              <span class="search-key">Sprache</span>
+              <span class="search-value">Deutsch · Englisch</span>
+            </div>
+            <div class="search-row">
+              <span class="search-key">Kassenplatz</span>
+              <span class="search-value">Ja</span>
+            </div>
+          </div>
+          <p class="search-note">
+            Weniger Leerlauf, weniger Unsicherheit, mehr Orientierung ab dem ersten Schritt.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="proof section-tight">
+      <div class="container proof-grid">
+        <div class="proof-item reveal">
+          <span class="proof-value">142</span>
+          <p class="proof-text">Tage durchschnittliche Wartezeit bis zum Therapiebeginn in Deutschland.</p>
+        </div>
+        <div class="proof-item reveal">
+          <span class="proof-value">17 Mio.</span>
+          <p class="proof-text">Menschen suchen jedes Jahr psychische Unterstützung.</p>
+        </div>
+        <div class="proof-item reveal">
+          <span class="proof-value">0€</span>
+          <p class="proof-text">Für Patient:innen — immer kostenlos in der Nutzung.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container problem-grid">
         <div class="reveal">
-          <div class="section-label">Das Problem</div>
-          <h2 class="section-h">Hilfe zu suchen ist<br><em>schon schwer genug.</em></h2>
-          <p class="section-p">Wer den Mut aufbringt, sich Hilfe zu holen, kämpft danach gegen ein System, das nicht für Menschen gebaut wurde.</p>
-          <p class="section-p" style="margin-top:14px">Dutzende Anrufe ins Leere. Absagen. Wartelisten, die schweigen. Und niemand, der zeigt wo man anfangen soll.</p>
-          <div class="quote">
-            <div class="quote-text">"Ich stand auf 7 Wartelisten. Zurückgemeldet hat sich niemand."</div>
-            <div class="quote-by">— Nutzerin aus Berlin</div>
+          <div class="section-head">
+            <div class="section-label">Das Problem</div>
+            <h2 class="section-title">Hilfe zu suchen ist schon schwer genug.</h2>
+            <p class="section-copy">
+              Wer Unterstützung braucht, sollte nicht zuerst ein unübersichtliches System durchqueren müssen. Heute bedeutet Suche oft: Anrufen, warten, keine Antwort bekommen, wieder von vorn beginnen.
+            </p>
+          </div>
+          <div class="quote-card">
+            <p class="quote-text">„Ich stand auf sieben Wartelisten. Zurückgemeldet hat sich niemand.“</p>
+            <p class="quote-byline">Nutzerin aus Berlin</p>
           </div>
         </div>
-        <div class="reveal" style="transition-delay:.15s">
-          <div class="stats-col">
-            <div class="stat-row">
-              <div class="stat-big">142</div>
-              <div class="stat-label">
-                <strong>Tage durchschnittliche Wartezeit</strong>
-                <span>Von der ersten Anfrage bis zum Therapiebeginn in Deutschland.</span>
-              </div>
+
+        <div class="stats-grid reveal">
+          <article class="stat-card">
+            <div class="stat-number">142</div>
+            <div class="stat-title">Durchschnittliche Wartezeit</div>
+            <p class="stat-copy">Von der ersten Anfrage bis zum Therapiebeginn vergeht oft ein halbes Jahr oder mehr.</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-number">80%</div>
+            <div class="stat-title">Bekommen nicht rechtzeitig Hilfe</div>
+            <p class="stat-copy">Viele Menschen finden in dem Jahr keine Unterstützung, in dem sie sie brauchen.</p>
+          </article>
+          <article class="stat-card wide">
+            <div class="stat-number">Kein Leerlauf</div>
+            <div class="stat-title">Mehr Orientierung statt mehr Hürden</div>
+            <p class="stat-copy">Curratio reduziert unnötige Anfragen und macht sichtbarer, wo ein passender Kontakt realistischer ist.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steps-wrap">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-label">So funktioniert es</div>
+          <h2 class="section-title">Drei klare Schritte. Kein unnötiges Chaos.</h2>
+          <p class="section-copy">
+            Curratio nimmt Reibung aus der Therapeut:innensuche heraus — mit klaren Filtern, besserer Verfügbarkeit und direktem Kontakt.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <div class="step-number">01</div>
+            <h3 class="step-title">Beschreibe, was du brauchst</h3>
+            <p class="step-copy">Filtere nach Bezirk, Methode, Sprache und Kassenplatz — ohne langen Fragebogen.</p>
+          </article>
+          <article class="step-card reveal">
+            <div class="step-number">02</div>
+            <h3 class="step-title">Sieh, wer realistischer verfügbar ist</h3>
+            <p class="step-copy">Aktuellere Angaben helfen dir, nicht ins Leere anzufragen und schneller zu priorisieren.</p>
+          </article>
+          <article class="step-card reveal">
+            <div class="step-number">03</div>
+            <h3 class="step-title">Nimm direkt Kontakt auf</h3>
+            <p class="step-copy">Ohne unnötige Zwischenstationen — mit den relevanten Informationen bereits sortiert.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="therapeuten">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-label">Für wen</div>
+          <h2 class="section-title">Für Menschen, die Hilfe suchen. Und für Praxen, die besser gefunden werden wollen.</h2>
+          <p class="section-copy">
+            Curratio ist für beide Seiten gebaut — mit mehr Klarheit für Patient:innen und weniger unnötigen Anfragen für Therapeut:innen.
+          </p>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card reveal">
+            <span class="audience-tag patient">Für Patient:innen</span>
+            <h3 class="audience-title">Du suchst einen Therapieplatz.</h3>
+            <p class="audience-copy">
+              Statt dutzender Anrufe siehst du schneller, welche Therapeut:innen besser zu deinen Bedürfnissen passen.
+            </p>
+            <ul class="feature-list">
+              <li>Nach Kassenplatz, Methode und Sprache filtern</li>
+              <li>Bessere Orientierung zur aktuellen Verfügbarkeit</li>
+              <li>Kostenlos in der Nutzung</li>
+            </ul>
+            <a href="#signup" class="btn">Zur Warteliste</a>
+          </article>
+
+          <article class="audience-card reveal">
+            <span class="audience-tag therapist">Für Therapeut:innen</span>
+            <h3 class="audience-title">Du möchtest deine Praxis listen.</h3>
+            <p class="audience-copy">
+              Weniger unpassende Anfragen, klarere Sichtbarkeit und ein ruhigerer Start mit persönlicher Einrichtung.
+            </p>
+            <ul class="feature-list">
+              <li>Basis-Profil kostenlos eintragen</li>
+              <li>Informationen und Wartezeit selbst pflegen</li>
+              <li>Spätere Premium-Funktionen optional</li>
+            </ul>
+            <a href="#signup" class="btn-secondary">Praxis eintragen</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-shell" id="signup">
+      <div class="container cta-wrap">
+        <div class="cta-copy reveal">
+          <div class="section-label">Früher Zugang</div>
+          <h2 class="section-title">Curratio startet bald in Berlin.</h2>
+          <p class="section-copy">
+            Trag dich ein und wir melden uns, sobald Curratio live ist. Klar, persönlich und ohne Spam.
+          </p>
+        </div>
+
+        <div class="form-grid">
+          <article class="form-card reveal">
+            <h3 class="form-title">Ich suche einen Platz</h3>
+            <p class="form-copy">Wir informieren dich, sobald Curratio in deinem Bezirk verfügbar ist.</p>
+            <div class="form-stack" id="pf">
+              <input class="input" type="email" placeholder="Deine E-Mail-Adresse" id="p-email" />
+              <input class="input" type="text" placeholder="Dein Bezirk, z. B. Kreuzberg oder Mitte" id="p-bezirk" />
+              <button class="btn" onclick="signupP()">Auf Warteliste eintragen</button>
             </div>
-            <div class="stat-row">
-              <div class="stat-big">80%</div>
-              <div class="stat-label">
-                <strong>erhalten keine Hilfe im selben Jahr</strong>
-                <span>In dem sie sie tatsächlich benötigen.</span>
-              </div>
-            </div>
-            <div class="stat-row">
-              <div class="stat-big">0€</div>
-              <div class="stat-label">
-                <strong>für Patienten — immer</strong>
-                <span>Therapeuten starten kostenlos. Erweiterte Features kommen später.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- 3. LÖSUNG — So funktioniert Curratio -->
-<div class="how-wrap">
-  <section>
-    <div class="w">
-      <div class="reveal">
-        <div class="section-label">Die Lösung</div>
-        <h2 class="section-h">Drei Schritte.<br><em>Kein Chaos.</em></h2>
-        <p class="section-p">Curratio nimmt den bürokratischen Teil aus der Therapeutensuche heraus — damit du dich auf das Wesentliche konzentrieren kannst.</p>
-      </div>
-      <div class="steps">
-        <div class="step reveal" style="transition-delay:.1s">
-          <div class="step-icon">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5l4 4"/></svg>
-          </div>
-          <div class="step-num">01</div>
-          <div class="step-title">Beschreib was du brauchst</div>
-          <div class="step-desc">Bezirk, Kassenplatz, Methode, Sprache — du filterst, was dir wirklich wichtig ist. Kein langer Fragebogen.</div>
-        </div>
-        <div class="step reveal" style="transition-delay:.2s">
-          <div class="step-icon">
-            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
-          </div>
-          <div class="step-num">02</div>
-          <div class="step-title">Sieh wer wirklich frei ist</div>
-          <div class="step-desc">Therapeuten aktualisieren ihre Verfügbarkeit selbst. Du rufst nicht ins Leere — du siehst vorher ob ein Platz da ist.</div>
-        </div>
-        <div class="step reveal" style="transition-delay:.3s">
-          <div class="step-icon">
-            <svg viewBox="0 0 24 24"><path d="M22 16.92V19a2 2 0 01-2.18 2A19.79 19.79 0 013 4.18 2 2 0 015 2h2.09a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-          </div>
-          <div class="step-num">03</div>
-          <div class="step-title">Direkt Kontakt aufnehmen</div>
-          <div class="step-desc">Kein Umweg, keine Zwischenstation. Du gehst direkt zur Praxis — mit den richtigen Infos bereits in der Hand.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- 4. FÜR WEN — Vertrauen aufbauen -->
-<section>
-  <div class="w">
-    <div class="reveal" style="text-align:center;margin-bottom:0">
-      <div class="section-label" style="display:block;text-align:center">Für wen ist Curratio?</div>
-      <h2 class="section-h" style="max-width:560px;margin:0 auto 12px">Curratio ist für<br><em>beide Seiten</em> gebaut.</h2>
-      <p class="section-p" style="margin:0 auto;text-align:center">Ob du Hilfe suchst oder Hilfe gibst — Curratio macht den ersten Schritt leichter.</p>
-    </div>
-    <div class="for-whom-grid" id="therapeuten">
-      <div class="fw-card patient reveal" style="transition-delay:.1s">
-        <span class="fw-tag tag-sage">Für Patienten</span>
-        <h3 class="fw-title">Du suchst<br><em>einen Therapieplatz.</em></h3>
-        <p class="fw-desc">Keine endlosen Anrufe mehr. Curratio zeigt dir welche Therapeuten zu dir passen — und ob gerade ein Platz frei ist.</p>
-        <ul class="fw-checks">
-          <li>Nach Kassenplatz, Methode &amp; Sprache filtern</li>
-          <li>Echte Verfügbarkeit statt veralteten Infos</li>
-          <li>Kostenlos für Patienten — immer</li>
-        </ul>
-        <a href="#signup" class="btn btn-clay" style="font-size:14px;padding:12px 24px">Warteliste beitreten</a>
-      </div>
-      <div class="fw-card therapist reveal" style="transition-delay:.2s">
-        <span class="fw-tag tag-clay">Für Therapeuten</span>
-        <h3 class="fw-title">Du möchtest deine<br><em>Praxis listen.</em></h3>
-        <p class="fw-desc">Patienten sehen vorab ob Sie verfügbar sind. Weniger unnötige Anrufe — mehr passende Anfragen.</p>
-        <ul class="fw-checks">
-          <li>Basis-Profil kostenlos eintragen</li>
-          <li>Wartezeit selbst aktualisieren</li>
-          <li>Erweiterte Features später als Premium</li>
-        </ul>
-        <a href="#signup" class="btn btn-ghost" style="font-size:14px;padding:12px 24px;border-color:var(--sand3)">Praxis eintragen</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. SIGNUP — CTA -->
-<div class="signup-wrap" id="signup">
-  <section>
-    <div class="w">
-      <div class="reveal" style="text-align:center;margin-bottom:56px">
-        <div class="section-label" style="display:block;text-align:center">Jetzt mitmachen</div>
-        <h2 class="section-h" style="max-width:540px;margin:0 auto 12px">Curratio startet bald.<br>Sei <em>als Erstes dabei.</em></h2>
-        <p class="section-p" style="margin:0 auto;text-align:center;max-width:420px">Trag dich ein — wir melden uns persönlich sobald Curratio in Berlin live geht.</p>
-      </div>
-      <div class="signup-grid">
-
-        <!-- Patient -->
-        <div class="signup-card patient reveal" style="transition-delay:.1s">
-          <span class="fw-tag tag-sage" style="margin-bottom:16px;display:inline-block">Ich suche einen Platz</span>
-          <h3 class="signup-title">Auf die <em>Warteliste</em> eintragen.</h3>
-          <p class="signup-desc">Wir melden uns sobald Curratio in deinem Bezirk startet — und du kannst als Erstes suchen.</p>
-          <div class="form" id="pf">
-            <input type="email" placeholder="Deine E-Mail-Adresse" id="p-email">
-            <input type="text" placeholder="Dein Bezirk (z.B. Kreuzberg, Mitte)" id="p-bezirk">
-            <button class="btn btn-clay" onclick="signupP()" style="width:100%;border:none">Auf Warteliste eintragen</button>
             <p class="form-note">Kein Spam. Abmeldung jederzeit möglich.</p>
-          </div>
-          <div class="success" id="ps">Du bist dabei. Wir melden uns sobald es losgeht.</div>
-        </div>
+            <div class="success" id="ps">Danke — du bist eingetragen. Wir melden uns, sobald es losgeht.</div>
+          </article>
 
-        <!-- Therapist -->
-        <div class="signup-card therapist reveal" style="transition-delay:.2s">
-          <span class="fw-tag tag-clay" style="margin-bottom:16px;display:inline-block">Ich bin Therapeut*in</span>
-          <h3 class="signup-title">Basis-Profil <em>kostenlos</em> eintragen.</h3>
-          <p class="signup-desc">Starte kostenlos — wir richten dein Profil persönlich ein. Erweiterte Features kommen später als optionales Premium.</p>
-          <div class="form" id="tf">
-            <input type="text" placeholder="Name / Praxisname" id="t-name">
-            <input type="email" placeholder="Ihre E-Mail-Adresse" id="t-email">
-            <input type="text" placeholder="Bezirk &amp; Methode (z.B. VT, Mitte)" id="t-info">
-            <button class="btn" onclick="signupT()" style="width:100%;border:none;background:var(--clay-d);color:#fff">Basis-Profil kostenlos eintragen</button>
-            <p class="form-note">Basis-Listung kostenlos. Wir melden uns persönlich innerhalb von 24 Stunden.</p>
-          </div>
-          <div class="success" id="ts">Danke! Wir melden uns persönlich bei Ihnen.</div>
+          <article class="form-card reveal">
+            <h3 class="form-title">Ich bin Therapeut:in</h3>
+            <p class="form-copy">Wir richten dein Profil persönlich ein und melden uns mit den nächsten Schritten.</p>
+            <div class="form-stack" id="tf">
+              <input class="input" type="text" placeholder="Name oder Praxisname" id="t-name" />
+              <input class="input" type="email" placeholder="E-Mail-Adresse" id="t-email" />
+              <input class="input" type="text" placeholder="Bezirk und Methode, z. B. Mitte · VT" id="t-info" />
+              <button class="btn-secondary" onclick="signupT()">Praxis kostenlos eintragen</button>
+            </div>
+            <p class="form-note">Persönliche Rückmeldung nach dem Start. Basis-Listung kostenlos.</p>
+            <div class="success" id="ts">Danke — wir melden uns persönlich mit den nächsten Schritten.</div>
+          </article>
         </div>
+      </div>
+    </section>
+  </main>
 
+  <footer>
+    <div class="container footer-row">
+      <div class="footer-logo">curra<em>tio</em></div>
+      <div>© 2026 Curratio · Berlin</div>
+      <div class="footer-links">
+        <a href="#">Datenschutz</a>
+        <a href="#">Impressum</a>
+        <a href="#">Kontakt</a>
       </div>
     </div>
-  </section>
-</div>
+  </footer>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">curra<em>tio</em></div>
-  <div class="footer-meta">© 2026 Curratio · Berlin</div>
-  <div class="footer-links">
-    <a href="#">Datenschutz</a>
-    <a href="#">Impressum</a>
-    <a href="/cdn-cgi/l/email-protection#e695838f929c8f8a8a9f8395a6818b878f8ac885898b">Kontakt</a>
-  </div>
-</footer>
+  <script>
+    const navWrap = document.getElementById('navWrap');
+    window.addEventListener('scroll', () => {
+      navWrap.classList.toggle('scrolled', window.scrollY > 12);
+    }, { passive: true });
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-// Nav scroll effect
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 20);
-}, {passive:true});
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('in');
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-// Reveal on scroll - add js-ready first so hidden state applies
-document.documentElement.classList.add('js-ready');
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
-}, {threshold:.08, rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-// Signup handlers
-function signupP() {
-  const e = document.getElementById('p-email');
-  if(!e.value||!e.value.includes('@')){e.style.borderColor='var(--clay)';e.focus();return;}
-  document.getElementById('pf').style.display='none';
-  document.getElementById('ps').style.display='block';
-}
-function signupT() {
-  const n=document.getElementById('t-name'), e=document.getElementById('t-email');
-  let ok=true;
-  if(!n.value.trim()){n.style.borderColor='var(--clay)';ok=false;}
-  if(!e.value||!e.value.includes('@')){e.style.borderColor='var(--clay)';ok=false;}
-  if(!ok)return;
-  document.getElementById('tf').style.display='none';
-  document.getElementById('ts').style.display='block';
-}
-// Reset border on i
+    function setInvalid(el) {
+      el.style.borderColor = 'var(--accent)';
+      el.focus();
+    }
+
+    function resetInvalidOnInput(ids) {
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        el?.addEventListener('input', () => {
+          el.style.borderColor = 'var(--line-strong)';
+        });
+      });
+    }
+
+    resetInvalidOnInput(['p-email', 'p-bezirk', 't-name', 't-email', 't-info']);
+
+    function signupP() {
+      const email = document.getElementById('p-email');
+      if (!email.value || !email.value.includes('@')) {
+        setInvalid(email);
+        return;
+      }
+      document.getElementById('pf').style.display = 'none';
+      document.getElementById('ps').style.display = 'block';
+    }
+
+    function signupT() {
+      const name = document.getElementById('t-name');
+      const email = document.getElementById('t-email');
+      let ok = true;
+
+      if (!name.value.trim()) {
+        setInvalid(name);
+        ok = false;
+      }
+      if (!email.value || !email.value.includes('@')) {
+        setInvalid(email);
+        ok = false;
+      }
+      if (!ok) return;
+
+      document.getElementById('tf').style.display = 'none';
+      document.getElementById('ts').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
